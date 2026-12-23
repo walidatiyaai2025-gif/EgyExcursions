@@ -1,0 +1,3 @@
+Start in Home or Explore to browse public tours. Account opens traveler registration and the login form. Use the review account supplied in App Store Connect to view bookings. No purchase is required to browse. Bookings for physical tours and transport use cash on arrival. No payment page opens.
+
+Biometric sign-in is optional. Use email and password to sign in on a new device. Account > Delete account and data opens a confirmation dialog. Guide and vehicle dashboards have an Account settings menu with the same action. Please cancel the confirmation unless using a disposable test account. Review options let users report a review to support or block a reviewer on this device.

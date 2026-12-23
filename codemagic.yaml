@@ -1,0 +1,29 @@
+workflows:
+  ios-test:
+    name: Egy Excursions iOS validation
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      flutter: 3.47.2
+      xcode: latest
+    scripts:
+      - name: Check project and build unsigned iOS app
+        script: bash tool/check_ios.sh
+    artifacts:
+      - build/ios/iphoneos/*.app
+  android-release:
+    name: Egy Excursions Android
+    environment:
+      flutter: 3.47.2
+      java: 17
+    scripts:
+      - name: Check signing configuration
+        script: test -f android/key.properties || { echo "Configure private Android signing first."; exit 1; }
+      - name: Check and build Android
+        script: |
+          flutter pub get --enforce-lockfile
+          flutter analyze --no-pub
+          flutter test --no-pub
+          flutter build appbundle --release --no-pub
+    artifacts:
+      - build/app/outputs/bundle/release/*.aab
